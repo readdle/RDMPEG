@@ -1,1 +1,1 @@
-Dependencies/FFmpegKit = { git@github.com:readdle/ffmpeg-kit.git, de75f75f1d8fa2ffae308a0c13355ce87de99fdc, fix/DOC-17693-ffmpeg-crash }
+Dependencies/FFmpegKit = { git@github.com:readdle/ffmpeg-kit.git, c2849451a9b4ca6b7671773ff37e758575e0e061, main }
