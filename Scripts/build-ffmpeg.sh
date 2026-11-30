@@ -13,6 +13,11 @@
 #   Without it, uninitialised tables such as ff_table_4_3_exp end up as common
 #   symbols, ld derives a 0x8000 alignment from their size and warns:
 #   "reducing alignment of section __DATA,__common from 0x8000 to 0x4000" (DOC-15161).
+# - FFmpeg source patches live in FFmpegKit patches/ffmpeg/ and are applied by
+#   scripts/apple/ffmpeg.sh. 0001 zero-initialises av_uninit() variables: clang >= 14
+#   treats passing them uninitialised as UB and drops the index checks in
+#   ff_seek_frame_binary, which crashed seeking in .ts/.ogg/.flac (DOC-17693).
+#   After a rebuild, check that _ff_seek_frame_binary still has those checks.
 # - Only the components the app uses are trimmed. All decoders, demuxers, parsers,
 #   bitstream filters, protocols and muxers stay enabled because the player and
 #   FFmpegKit commands accept arbitrary user files.
