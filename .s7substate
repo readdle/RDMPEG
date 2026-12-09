@@ -1,1 +1,1 @@
-Dependencies/FFmpegKit = { git@github.com:readdle/ffmpeg-kit.git, 46afc3f34a91efffb3c2bc595d64e2d714d48245, main }
+Dependencies/FFmpegKit = { git@github.com:readdle/ffmpeg-kit.git, c2849451a9b4ca6b7671773ff37e758575e0e061, main }
