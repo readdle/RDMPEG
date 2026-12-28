@@ -150,7 +150,11 @@
 #   define av_alias
 #endif
 
-#if (defined(__GNUC__) || defined(__clang__)) && !defined(__INTEL_COMPILER)
+#if defined(__clang__)
+/* Zero-initialise: reading or passing an uninitialised value is undefined
+ * behaviour, and clang >= 14 deletes the branches that guard such reads. */
+#    define av_uninit(x) x=0
+#elif defined(__GNUC__) && !defined(__INTEL_COMPILER)
 #    define av_uninit(x) x=x
 #else
 #    define av_uninit(x) x
